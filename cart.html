@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة المشتريات - AMAZOON</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="AMAZOON Logo">
+                <span class="logo-text">AMAZOON</span>
+            </a>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-link">
+                    <span class="cart-icon">🛒</span>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <h2>🛒 سلة المشتريات</h2>
+        
+        <div class="cart-container">
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart">السلة فارغة</p>
+            </div>
+        </div>
+        
+        <div class="cart-summary">
+            <p>عدد المنتجات: <span id="total-items">0</span></p>
+            <button onclick="orderViaWhatsApp()" class="whatsapp-btn">
+                <span>📱 اطلب عبر واتساب</span>
+            </button>
+            <a href="index.html" class="back-btn">تصفح المنتجات</a>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-brand">AMAZOON</div>
+                <p>وجهتكم الأفضل لكل إكسسوارات المحمول بأعلى جودة وأفضل سعر في السوق.</p>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="./index.html#products">تصفح المنتجات</a></li>
+                    <li><a href="./cart.html">سلة المشتريات</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">جميع الحقوق محفوظة &copy; 2026 AMAZOON</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
