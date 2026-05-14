@@ -199,7 +199,11 @@ function orderViaWhatsApp() {
         alert('السلة فارغة! أضف منتجات أولاً');
         return;
     }
-    
+
+    function normalizePhone(number) {
+        return number.replace(/[^0-9]/g, '');
+    }
+
     // Group items by name and count quantity
     var itemCounts = {};
     cart.forEach(function(item) {
@@ -209,20 +213,24 @@ function orderViaWhatsApp() {
             itemCounts[item.name] = 1;
         }
     });
-    
+
     var itemsList = '';
     for (var name in itemCounts) {
         var qty = itemCounts[name];
-        if (qty > 1) {
-            itemsList += '• ' + name + ' ×' + qty + '%0A';
-        } else {
-            itemsList += '• ' + name + '%0A';
-        }
+        itemsList += '• ' + name + (qty > 1 ? ' ×' + qty : '') + '\n';
     }
-    
-    var message = 'أريد طلب التالي:%0A%0A' + itemsList;
-    var phone = '01507885566';
-    window.open('https://wa.me/' + phone + '?text=' + message, '_blank');
+
+    var message = 'أريد طلب التالي:' + '\n\n' + itemsList;
+
+    // Use full international phone number without + sign
+    var phone = normalizePhone('201507885566');
+    var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+
+    var win = window.open(url, '_blank');
+    if (!win) {
+        // Fallback if popup is blocked
+        window.location.href = url;
+    }
 }
 
 // Initialize everything on page load
